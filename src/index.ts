@@ -176,6 +176,8 @@ function associateEscalation(
 ): AssociatedEscalation | undefined {
   if (execution === undefined || execution.agent === undefined) return undefined
   if (execution.agent !== request.agent) return undefined
+  // Local command rules do not authorize execution on a DSH 0.4 host.
+  if ('host' in execution && execution.host !== undefined) return undefined
   if (request.callId === undefined || execution.callId !== request.callId) return undefined
   if (execution.name !== request.toolName) return undefined
 
@@ -358,7 +360,7 @@ async function reviewWithModel(
       outputSchema: REVIEWER_OUTPUT_SCHEMA,
     })
     const result = await run.result
-    if (result.stopReason !== 'completed') return false
+    if (result.stopReason !== 'completed' || !('structured' in result)) return false
     allowCandidate = reviewerOutput(result.structured, settings.limits.reviewerOutputChars)?.decision === 'allow'
   } catch {
     return false
