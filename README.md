@@ -11,18 +11,17 @@
 
 ## 安装到 Web
 
-这份源码支持 DSH `0.3.0-rc.5` 和 `0.4.0-rc.1`，npm 上的插件 `0.3.3` 尚不包含这两版适配。这两版 DSH 要求 Node.js `^24.22.3 || >=26.13.1`。请准备好 pnpm `11.7.0`，下载或克隆本项目后，在项目根目录运行以下 PowerShell 命令。已有对应版本的 DSH 可跳过第一行。
+插件 `0.3.4` 新增对 DSH `0.3.0-rc.5` 和 `0.4.0-rc.1` 的支持。这两个版本的 DSH 要求 Node.js `^24.22.3 || >=26.13.1`。
+
+请先安装 pnpm。下面以 DSH `0.3.0-rc.5` 为例，已安装兼容版本的用户可跳过第一行。
 
 ```powershell
 npm install -g @deepseek-ai/dsh@0.3.0-rc.5
-pnpm install --frozen-lockfile
-$tgz = npm pack --silent | Select-Object -Last 1
-if ($LASTEXITCODE -ne 0) { throw "npm pack failed" }
-dsh plugin --profile web add (Resolve-Path $tgz).Path
+dsh plugin --profile web add dsh-approve-for-me@latest
 dsh web --host 127.0.0.1 --port 3080
 ```
 
-下文列出的 DSH 0.1 版本，以及 `0.2.0-rc.2`、`0.2.1-rc.1`、`0.2.1-rc.5`、`0.2.2-rc.1`，可直接运行 `dsh plugin --profile web add dsh-approve-for-me@0.3.3`。
+如需固定插件版本，把 `@latest` 换成 `@0.3.4`。
 
 ## 设置第一条规则
 
@@ -66,7 +65,7 @@ dsh web --host 127.0.0.1 --port 3080
 
 插件按 Profile 安装和配置。使用 Headless 时，把安装命令中的 `--profile web` 换成 `--profile headless`，再按下方 YAML 示例配置。
 
-升级前先停止正在运行的 Host。使用源码包时，重新打包并安装；使用已发布的兼容版本时，执行以下命令。确认版本后重启 Host，再刷新页面。
+升级前先停止正在运行的 Host。执行以下命令安装并核对插件版本，然后重启 Host，刷新页面。
 
 ```powershell
 dsh plugin --profile web add dsh-approve-for-me@latest
@@ -132,11 +131,11 @@ reviewer:
 | 找不到预设或设置页 | 确认打开的是已认证的 Web 页面，运行 `dsh --profile web --dump-config` 检查插件和预设是否已加载 |
 | 规则已保存，仍需确认 | 检查当前预设、工具类型、每段命令和模型设置。规则不能绕过固定风险检查 |
 | 保存时提示修订冲突 | 重新加载最新设置，再编辑并保存 |
-| 安装提示版本不兼容 | 对照下方列表检查 DSH 和插件版本。旧版 npm 包不包含当前源码的全部适配 |
+| 安装提示版本不兼容 | 对照下方列表检查 DSH 版本。如果使用 DSH 0.3 或 0.4，请确认插件已升级到 `0.3.4` 或更高的兼容版本 |
 
 ## 兼容版本
 
-以下是源码支持的 DSH 版本。插件要求 Node.js `^22.19.0 || >=24.0.0`，还须满足所选 DSH 版本的要求。
+插件 `0.3.4` 支持以下 DSH 版本。Node.js 需同时满足插件的版本要求（`^22.19.0 || >=24.0.0`）和所选 DSH 版本的要求。
 
 - DSH 0.4: `0.4.0-rc.1`
 - DSH 0.3: `0.3.0-rc.5`

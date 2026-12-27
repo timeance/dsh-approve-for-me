@@ -11,18 +11,17 @@ Suppose you want your agent to check the repository status with fewer prompts bu
 
 ## Install for Web
 
-This source tree supports DSH `0.3.0-rc.5` and `0.4.0-rc.1`. Plugin version `0.3.3` on npm predates both updates. Both DSH releases require Node.js `^24.22.3 || >=26.13.1`. Install pnpm `11.7.0`, download or clone this repository, and run these PowerShell commands from its root. Skip the first line if you already have a compatible DSH version.
+Plugin version `0.3.4` adds support for DSH `0.3.0-rc.5` and `0.4.0-rc.1`. Both DSH releases require Node.js `^24.22.3 || >=26.13.1`.
+
+Install pnpm first. This example uses DSH `0.3.0-rc.5`. Skip the first line if you already have a compatible DSH version.
 
 ```powershell
 npm install -g @deepseek-ai/dsh@0.3.0-rc.5
-pnpm install --frozen-lockfile
-$tgz = npm pack --silent | Select-Object -Last 1
-if ($LASTEXITCODE -ne 0) { throw "npm pack failed" }
-dsh plugin --profile web add (Resolve-Path $tgz).Path
+dsh plugin --profile web add dsh-approve-for-me@latest
 dsh web --host 127.0.0.1 --port 3080
 ```
 
-For the DSH 0.1 releases listed below and `0.2.0-rc.2`, `0.2.1-rc.1`, `0.2.1-rc.5`, or `0.2.2-rc.1`, run `dsh plugin --profile web add dsh-approve-for-me@0.3.3`.
+To pin the plugin version, replace `@latest` with `@0.3.4`.
 
 ## Set up your first rule
 
@@ -66,7 +65,7 @@ The model can only narrow what the rules allow. It defaults to the session model
 
 Install and configure each profile separately. For Headless, replace `--profile web` with `--profile headless` in the install command and use the YAML example below.
 
-Stop the running Host before upgrading. For a source install, rebuild and reinstall the tarball. For a compatible npm release, use the commands below. Check the version, restart the Host, and refresh the page.
+Stop the running Host before upgrading. Run these commands to install the plugin and check its version, then restart the Host and refresh the page.
 
 ```powershell
 dsh plugin --profile web add dsh-approve-for-me@latest
@@ -132,11 +131,11 @@ reviewer:
 | Missing preset or settings page | Open an authenticated Web session. Run `dsh --profile web --dump-config` to check for the plugin and preset. |
 | DSH still asks after saving | Check the preset, tool, each command segment, and model settings. Rules cannot override fixed risk checks. |
 | Revision conflict | Reload the latest settings, edit them, and save again. |
-| Incompatible version | Check the versions below. Older npm releases do not support every version in this source tree. |
+| Incompatible version | Check your DSH version against the list below. For DSH 0.3 or 0.4, use plugin version `0.3.4` or a later compatible release. |
 
 ## Compatible versions
 
-The source tree supports the following DSH versions. Use Node.js `^22.19.0 || >=24.0.0` and satisfy the requirements of your DSH release.
+Plugin version `0.3.4` supports the DSH versions below. Node.js must satisfy both the plugin requirement (`^22.19.0 || >=24.0.0`) and the requirements of your DSH release.
 
 - DSH 0.4: `0.4.0-rc.1`
 - DSH 0.3: `0.3.0-rc.5`
