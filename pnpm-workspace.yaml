@@ -1,6 +1,9 @@
 packages:
   - .
 
+allowBuilds:
+  koffi: false
+
 minimumReleaseAgeExclude:
   - '@deepseek-ai/dsh-agent-default-model@0.1.1-rc.2 || 0.2.0-rc.2 || 0.2.1-rc.1'
   - '@deepseek-ai/dsh-agent-presets@0.1.1-rc.2 || 0.2.0-rc.2 || 0.2.1-rc.1'

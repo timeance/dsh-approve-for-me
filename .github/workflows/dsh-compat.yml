@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dsh: ["0.1.1-rc.2", "0.1.2-rc.1", "0.1.5-rc.2", "0.2.0-rc.2", "0.2.1-rc.1", "0.2.1-rc.5", "0.2.2-rc.1", "0.2.2-rc.5", "0.2.3-alpha.2"]
+        dsh: ["0.1.1-rc.2", "0.1.2-rc.1", "0.1.5-rc.2", "0.2.0-rc.2", "0.2.1-rc.1", "0.2.1-rc.5", "0.2.2-rc.1", "0.2.2-rc.5", "0.2.3-alpha.2", "0.3.0-rc.5", "0.4.0-rc.1"]
         os: [ubuntu-latest, windows-latest]
         include:
           - os: ubuntu-latest
@@ -41,10 +41,10 @@ jobs:
       - name: Select actual DSH runtime dependencies
         run: node scripts/prepare-compat.mjs "${{ matrix.dsh }}"
       - name: Install default DSH target from lockfile
-        if: matrix.dsh == '0.2.2-rc.5'
+        if: matrix.dsh == '0.3.0-rc.5'
         run: pnpm install --frozen-lockfile
       - name: Resolve alternate DSH target
-        if: matrix.dsh != '0.2.2-rc.5'
+        if: matrix.dsh != '0.3.0-rc.5'
         run: pnpm install --no-frozen-lockfile
       - name: Typecheck, test, and build on selected DSH version
         run: pnpm check

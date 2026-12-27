@@ -91,13 +91,14 @@ function execution(
   agent: Agent,
   callId: string,
   command: string,
-  options: { name?: string; requested?: string; signal?: AbortSignal } = {},
+  options: { name?: string; requested?: string; signal?: AbortSignal; host?: { id: string } } = {},
 ): ToolDispatchExecution {
   const requested = options.requested ?? 'danger-full-access'
   return Object.freeze({
     agent,
     callId,
     name: options.name ?? 'bash',
+    ...(options.host ? { host: options.host } : {}),
     arguments: Object.freeze({
       command,
       sandbox_permissions: requested,
@@ -319,6 +320,14 @@ describe('approve-for-me Host integration', () => {
       .resolves.toBe('rejected')
     await expect(decide(host, exec, approvalRequest(exec, { callId: 'another-call' as never })))
       .resolves.toBe('rejected')
+  })
+
+  it('leaves host-qualified escalations to native approval even for a matching local rule', async () => {
+    const host = fakeHost(settings('rules-only', [{ tool: 'shell', prefix: 'git status' }]))
+    const remote = execution(agentWithVisibleInputs(), 'remote-call', 'git status', {
+      host: { id: 'build-host' },
+    })
+    await expect(decide(host, remote)).resolves.toBe('rejected')
   })
 
   it('runs fixed high-risk detection before an otherwise matching allow rule', async () => {
